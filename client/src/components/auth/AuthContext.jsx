@@ -1,49 +1,41 @@
-import React, { createContext, useState, useEffect } from 'react';
-import axios from 'axios';
+import { createContext, useState, useEffect } from "react";
+import axios from "axios";
 
-export const AuthContext = createContext();
+const API = import.meta.env.VITE_API_URL;
+
+export const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [hasPurchasedCourses, setHasPurchasedCourses] = useState(false);
 
-  useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      setIsAuthenticated(true);
-      checkPurchasedCourses(token);
-    }
-  }, []);
-
-  const checkPurchasedCourses = async (token) => {
+  const loginUser = async (email, password) => {
     try {
-      const response = await axios.get('https://fewvlearns-kimy.onrender.com/purchased/purchased-courses', {
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
-      });
-      setHasPurchasedCourses(response.data.length > 0);
-    } catch (error) {
-      console.error('Error checking purchased courses:', error);
-    }
-  };
+      const response = await axios.post(
+        `${API}/auth/login`,
+        { email, password }
+      );
 
-  const login = () => {
-    setIsAuthenticated(true);
-    const token = localStorage.getItem('token');
-    if (token) {
-      checkPurchasedCourses(token);
+      localStorage.setItem("token", response.data.token);
+      setIsAuthenticated(true);
+      return true;
+    } catch (err) {
+      console.error("Login error:", err);
+      return false;
     }
   };
 
   const logout = () => {
     setIsAuthenticated(false);
-    setHasPurchasedCourses(false);
-    localStorage.removeItem('token');
+    localStorage.removeItem("token");
   };
 
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (token) setIsAuthenticated(true);
+  }, []);
+
   return (
-    <AuthContext.Provider value={{ isAuthenticated, hasPurchasedCourses, login, logout }}>
+    <AuthContext.Provider value={{ isAuthenticated, loginUser, logout }}>
       {children}
     </AuthContext.Provider>
   );

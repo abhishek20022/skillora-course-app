@@ -1,33 +1,58 @@
-import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import { useParams } from "react-router-dom";
 
-const CourseContent = ({ match }) => {
+const API = import.meta.env.VITE_API_URL;
+
+const CourseContent = () => {
+  const { id } = useParams();   // 👈 React Router v6
   const [course, setCourse] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const fetchCourseContent = async () => {
       try {
-        const token = localStorage.getItem('token');
-        const response = await axios.get(`https://fewvlearns-kimy.onrender.com/course-content/course-content/${match.params.id}`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
+        const token = localStorage.getItem("token");
+
+        const response = await axios.get(
+          `${API}/course-content/course-content/${id}`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
         setCourse(response.data);
-      } catch (error) {
+      } catch (err) {
+        console.error(err);
+        setError("Failed to load course content");
       }
     };
 
     fetchCourseContent();
-  }, [match.params.id]);
+  }, [id]);
+
+  if (error) {
+    return <p className="text-red-500">{error}</p>;
+  }
 
   if (!course) {
     return <p>Loading...</p>;
   }
 
   return (
-    <div>
-      <h1>{course.name}</h1>
-      <p>{course.description}</p>
-      <video src={course.videoUrl} controls />
+    <div className="p-8">
+      <h1 className="text-2xl font-bold mb-4">{course.name}</h1>
+      <p className="mb-4">{course.description}</p>
+
+      {course.videoUrl && (
+        <video
+          src={course.videoUrl}
+          controls
+          className="w-full max-w-4xl rounded-lg"
+        />
+      )}
     </div>
   );
 };

@@ -9,14 +9,14 @@ import Mike from "./assets/testimonials-images/mike.jpg";
 const testimonials = [
   {
     id: 1,
-    text: "FewLearns have been a great resource for me. I've learned so much from their courses. I would recommend them to anyone. 🥰",
+    text: "Skillora have been a great resource for me. I've learned so much from their courses. I would recommend them to anyone. 🥰",
     author: "Jane Steiner",
     title: "VP Sales at Google",
     imageUrl: Jane,
   },
   {
     id: 2,
-    text: "The K8s course has been a game changer for me. This is how you explain complex topics in a simple way. Thanks for the great content, FewLearns!",
+    text: "The K8s course has been a game changer for me. This is how you explain complex topics in a simple way. Thanks for the great content, Skillora!",
     author: "Chris Ambrose",
     title: "Lead marketer at Netflix",
     imageUrl: Chris,
@@ -58,7 +58,7 @@ const MainPage = () => {
                 Welcome to,
                 <span className="bg-gradient-to-r from-green-300 via-blue-500 to-purple-600 bg-clip-text text-transparent">
                   {" "}
-                  FewvLearns{" "}
+                  SKILLORA{" "}
                 </span>
                 !
               </h1>
@@ -106,7 +106,7 @@ const MainPage = () => {
                 <p className="mt-2 text-3xl leading-8 font-extrabold tracking-tight sm:text-6xl py-4">
                   What is{" "}
                   <span className="bg-gradient-to-r from-green-300 via-blue-500 to-purple-600 bg-clip-text text-transparent">
-                    FewvLearns{" "}
+                    Skillora{" "}
                   </span>
                   ?
                 </p>
@@ -120,7 +120,7 @@ const MainPage = () => {
               <div className="mt-10">
                 <dl className="space-y-10 md:space-y-0 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-10">
                   <div className="relative bg-[#001313] shadow-sm shadow-green-300 md:px-8 rounded-2xl md:py-8 hover:shadow-green-300 transform transition-transform duration-300 hover:scale-105 p-4 text-xl">
-                    1. FewVLearns is a platform for learning web development. We
+                    1. Skillora is a platform for learning web development. We
                     offer courses on various topics like React, Node.js,
                     Kubernetes, and more.
                   </div>
